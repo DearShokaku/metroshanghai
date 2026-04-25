@@ -15,24 +15,19 @@
             text-color="#fff"
             active-text-color="#ffd04b"
             class="nav-menu"
+            router
           >
             <el-menu-item index="/">
-              <template #title>
-                <el-icon><Search /></el-icon>
-                <span>路线查询</span>
-              </template>
+              <el-icon><Search /></el-icon>
+              <span>路线查询</span>
             </el-menu-item>
             <el-menu-item index="/map">
-              <template #title>
-                <el-icon><MapLocation /></el-icon>
-                <span>线路图</span>
-              </template>
+              <el-icon><MapLocation /></el-icon>
+              <span>线路图</span>
             </el-menu-item>
             <el-menu-item index="/history">
-              <template #title>
-                <el-icon><Clock /></el-icon>
-                <span>历史记录</span>
-              </template>
+              <el-icon><Clock /></el-icon>
+              <span>历史记录</span>
             </el-menu-item>
           </el-menu>
         </div>

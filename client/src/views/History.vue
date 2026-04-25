@@ -202,12 +202,17 @@ onMounted(() => {
   border-radius: 8px;
   padding: 16px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .history-item:hover {
   background: #e6e8eb;
-  transform: translateX(5px);
+}
+
+.history-item .route-stations,
+.history-item .route-info,
+.history-item .history-time {
+  color: #333;
 }
 
 .history-route {

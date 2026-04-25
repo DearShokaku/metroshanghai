@@ -14,7 +14,6 @@
               <el-col :xs="24" :md="10" class="station-col">
                 <el-form-item label="起点站">
                   <div class="input-wrapper start-input">
-                    <el-icon class="input-icon"><Location /></el-icon>
                     <el-autocomplete
                       v-model="searchForm.startStation"
                       :fetch-suggestions="querySearchStart"
@@ -51,7 +50,6 @@
               <el-col :xs="24" :md="10" class="station-col">
                 <el-form-item label="终点站">
                   <div class="input-wrapper end-input">
-                    <el-icon class="input-icon"><LocationFilled /></el-icon>
                     <el-autocomplete
                       v-model="searchForm.endStation"
                       :fetch-suggestions="querySearchEnd"
@@ -144,7 +142,7 @@
                   <div v-for="(segment, index) in routeResult.shortestPath.segments" 
                        :key="index" class="segment">
                     <div class="segment-header">
-                      <el-tag :style="{ background: segment.line?.color, borderColor: segment.line?.color }" size="large">
+                      <el-tag :style="{ background: segment.line?.color, borderColor: segment.line?.color, color: '#fff' }" size="large">
                         {{ segment.line?.name }}
                       </el-tag>
                       <span class="station-range">
@@ -195,7 +193,7 @@
                   <div v-for="(segment, index) in routeResult.leastTransfers.segments" 
                        :key="index" class="segment">
                     <div class="segment-header">
-                      <el-tag :style="{ background: segment.line?.color, borderColor: segment.line?.color }" size="large">
+                      <el-tag :style="{ background: segment.line?.color, borderColor: segment.line?.color, color: '#fff' }" size="large">
                         {{ segment.line?.name }}
                       </el-tag>
                       <span class="station-range">
@@ -379,7 +377,6 @@ watch(() => searchForm.value.endStation, (val) => {
   justify-content: center;
   min-height: calc(100vh - 80px);
   padding: 40px 20px;
-  transition: min-height 0.3s ease;
 }
 
 .hero-section.has-result {
@@ -451,31 +448,14 @@ watch(() => searchForm.value.endStation, (val) => {
   align-items: center;
 }
 
-.input-icon {
-  position: absolute;
-  left: 16px;
-  font-size: 18px;
-  color: #909399;
-  z-index: 1;
-}
-
-.start-input .input-icon {
-  color: #667eea;
-}
-
-.end-input .input-icon {
-  color: #764ba2;
-}
-
 .station-input {
   width: 100%;
 }
 
 .station-input :deep(.el-input__wrapper) {
-  padding-left: 45px;
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .station-input :deep(.el-input__wrapper:hover) {
@@ -499,11 +479,10 @@ watch(() => searchForm.value.endStation, (val) => {
 
 .exchange-btn {
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-  transition: all 0.3s ease;
+  transition: box-shadow 0.3s ease;
 }
 
 .exchange-btn:hover {
-  transform: scale(1.1);
   box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
 }
 
@@ -520,11 +499,10 @@ watch(() => searchForm.value.endStation, (val) => {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border: none;
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-  transition: all 0.3s ease;
+  transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 
 .search-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
   background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
 }
