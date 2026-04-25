@@ -3,21 +3,21 @@ import pool from '../config/database.js'
 class Line {
   static async findAll() {
     const [rows] = await pool.execute(`
-      SELECT * FROM lines ORDER BY id
+      SELECT * FROM metro_lines ORDER BY id
     `)
     return rows
   }
 
   static async findById(id) {
     const [rows] = await pool.execute(`
-      SELECT * FROM lines WHERE id = ?
+      SELECT * FROM metro_lines WHERE id = ?
     `, [id])
     return rows[0] || null
   }
 
   static async findByNumber(number) {
     const [rows] = await pool.execute(`
-      SELECT * FROM lines WHERE line_number = ?
+      SELECT * FROM metro_lines WHERE line_number = ?
     `, [number])
     return rows[0] || null
   }

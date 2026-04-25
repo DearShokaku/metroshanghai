@@ -27,7 +27,7 @@ class Station {
   static async getStationLines(stationId) {
     const [rows] = await pool.execute(`
       SELECT l.*, ls.is_transfer
-      FROM lines l
+      FROM metro_lines l
       JOIN line_stations ls ON l.id = ls.line_id
       WHERE ls.station_id = ?
     `, [stationId])

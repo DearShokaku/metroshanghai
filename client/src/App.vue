@@ -1,6 +1,7 @@
 <template>
   <div class="app-container">
-    <el-container>
+    <div class="background-pattern"></div>
+    <el-container class="app-content">
       <el-header class="app-header">
         <div class="header-content">
           <router-link to="/" class="logo">
@@ -54,10 +55,43 @@ const activeMenu = computed(() => route.path)
 <style scoped>
 .app-container {
   min-height: 100vh;
+  position: relative;
+}
+
+.background-pattern {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  background-attachment: fixed;
+}
+
+.background-pattern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 30%);
+  background-attachment: fixed;
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
 }
 
 .app-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   padding: 0;
   height: 60px;
 }
@@ -94,7 +128,7 @@ const activeMenu = computed(() => route.path)
 }
 
 .nav-menu .el-menu-item:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 .app-main {
